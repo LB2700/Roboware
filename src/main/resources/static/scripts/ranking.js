@@ -128,6 +128,9 @@ function logReceivedEvent(event) {
 		let entry = event.detail.entries[i];
 		updatePlayer(entry);
 	}
+	if (event.detail.bracket) {
+    	window.location.href = "bracket.html";
+    }
 }
 
 window.addEventListener("competition-update", logReceivedEvent);

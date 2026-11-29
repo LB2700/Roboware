@@ -21,7 +21,6 @@ function createMatch(player1, player2) {
 }
 
 function logReceivedEvent(event) {
-
     if (event.detail.bracket == null) {
         return;
     }
