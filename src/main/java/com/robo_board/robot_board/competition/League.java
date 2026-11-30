@@ -116,14 +116,16 @@ public class League {
                     if (onlyEntriesWithLowestGames.size() < GAME_SIZE && targetScheduledCount != GAME_COUNT_PER_ENTRY) {
                         onlyEntriesWithLowestGames = getEntriesWithLessGamesThan(++targetScheduledCount, newLeague.entries);
                         collisionsAllowed = 0;
-                        System.out.printf("entry pool is smaller than %d, increment targetScheduledCount, %d%n", GAME_SIZE, targetScheduledCount);
-                        System.out.printf("reset collisionsAllowed %n");
+                        // System.out.printf("entry pool is smaller than %d, increment targetScheduledCount, %d%n", GAME_SIZE, targetScheduledCount);
+                        // System.out.printf("reset collisionsAllowed %n");
                     } else if (collisionsAllowed == GAME_SIZE) { //increase collision allowed first, if reaches maxium increment targetScheduledCount
                         onlyEntriesWithLowestGames = getEntriesWithLessGamesThan(++targetScheduledCount, newLeague.entries);
                         collisionsAllowed = 0;
-                        System.out.printf("collisionsAllowed is maxed out, increment targetScheduledCount, %d%n", targetScheduledCount);
-                        System.out.printf("reset collisionsAllowed %n");
-                        if (targetScheduledCount == GAME_COUNT_PER_ENTRY) {
+                        // System.out.printf("collisionsAllowed is maxed out, increment targetScheduledCount, %d%n", targetScheduledCount);
+                        // System.out.printf("reset collisionsAllowed %n");
+                        if (targetScheduledCount >= GAME_COUNT_PER_ENTRY) {
+                            //System.out.printf("create game with <%d entries %n", GAME_SIZE);
+
                             // all entrants have no more games to play except for a set of entrants less than GAME_COUNT
                             // a game (or games) needs to be played with less than the specified game count
 
