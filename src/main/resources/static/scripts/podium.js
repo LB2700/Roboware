@@ -15,7 +15,7 @@ function showPodium(roundName) {
 
         document.getElementById(position + "-score")
             .textContent = player
-                ? player.getPoints() + " pts"
+                ? player.stats.score + " pts"
                 : "";
     });
 
@@ -34,3 +34,14 @@ function showLeaderboard() {
 
     document.querySelector(".subtitle").hidden = false;
 }
+
+window.addEventListener("competition-update", data => {
+    
+    showPodium("Battle Complete");
+
+    clearTimeout(podiumTimer);
+
+    podiumTimer = setTimeout(() => {
+        showLeaderboard();
+    }, 5000);
+})

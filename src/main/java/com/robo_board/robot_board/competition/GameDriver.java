@@ -2,6 +2,7 @@ package com.robo_board.robot_board.competition;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
@@ -19,6 +20,7 @@ import robocode.control.events.BattleAdaptor;
 import robocode.control.events.BattleCompletedEvent;
 
 public class GameDriver {
+    private static final String TARGET_TPS_PROPERTY = "robocode.options.battle.desiredTPS";
 
     private final RobocodeEngine engine;
     private final List<ScheduledBattle> gameSchedule;
@@ -111,6 +113,14 @@ public class GameDriver {
 
     public GameDriver(File robocodeHome, Collection<ScheduledBattle> gameSchedule) {
         this.gameSchedule = List.copyOf(gameSchedule);
+        if (this.gameSchedule.isEmpty()) {
+            throw new IllegalArgumentException("A game driver needs at least one scheduled battle");
+        }
+        int targetTps = this.gameSchedule.getFirst().targetTps();
+        if (this.gameSchedule.stream().anyMatch(game -> game.targetTps() != targetTps)) {
+            throw new IllegalArgumentException("Every battle handled by one engine must use the same target TPS");
+        }
+        System.setProperty(TARGET_TPS_PROPERTY, Integer.toString(targetTps));
         engine = new RobocodeEngine(robocodeHome);
         try {
             engine.addBattleListener(new BattleAdaptor() {
@@ -141,10 +151,14 @@ public class GameDriver {
         ScheduledBattle game = gameSchedule.get(gameIndex);
         engine.setVisible(game.settings().visible());
         RobotSpecification[] robots = new RobotSpecification[game.entries().size()];
+        RobotSpecification[] repository = engine.getLocalRepository();
         for (int i = 0; i < robots.length; i++) {
-            RobotSpecification[] matches = engine.getLocalRepository(game.entries().get(i));
+            String robotName = game.entries().get(i);
+            RobotSpecification[] matches = Arrays.stream(repository)
+                    .filter(robot -> robotName.equals(robot.getClassName()))
+                    .toArray(RobotSpecification[]::new);
             if (matches.length != 1) {
-                throw new IllegalStateException("Could not resolve robot " + game.entries().get(i)
+                throw new IllegalStateException("Could not resolve robot " + robotName
                         + " for battle " + gameIndex);
             }
             robots[i] = matches[0];
