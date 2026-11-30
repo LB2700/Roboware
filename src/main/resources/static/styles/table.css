@@ -246,8 +246,15 @@ body {
     background-color: #e8b29a;
 }
 #round-results {
-    text-align: center;
-    margin-top: 50px;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 320px;
+    padding: 20px;
+    background-color: #171447;
+    border: 3px solid #d9e8ff;
+    box-shadow: 5px 5px 0 #10102f;
+    z-index: 1000;
 }
 
 .results-title {
@@ -312,4 +319,27 @@ body {
     font-size: 12px;
     color: #d9e8ff;
     margin-top: 20px;
+}
+#round-results .first {
+    height: 100px;
+}
+
+#round-results .second {
+    height: 70px;
+}
+
+#round-results .third {
+    height: 45px;
+}
+
+#round-results h2 {
+    font-size: 14px;
+}
+
+#round-results h3 {
+    font-size: 10px;
+}
+
+#round-results p {
+    font-size: 10px;
 }

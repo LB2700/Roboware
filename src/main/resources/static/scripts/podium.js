@@ -1,6 +1,7 @@
 function showPodium(roundName) {
 
     const topThree = sort(players).slice(0, 3);
+
     document.getElementById("round-name")
         .textContent = roundName;
 
@@ -18,10 +19,6 @@ function showPodium(roundName) {
                 ? player.stats.score + " pts"
                 : "";
     });
-
-    document.getElementById("leaderboard").hidden = true;
-
-    document.querySelector(".subtitle").hidden = true;
 
     document.getElementById("round-results").hidden = false;
 }
