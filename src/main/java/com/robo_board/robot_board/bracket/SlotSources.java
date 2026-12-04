@@ -12,4 +12,5 @@ public sealed interface SlotSources{
 
     //Stores the matchID of the last match, if the robot lost that match.
     record LoserOf(int matchID) implements SlotSources {}
+
 }

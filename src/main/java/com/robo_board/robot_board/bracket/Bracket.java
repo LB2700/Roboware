@@ -1,5 +1,6 @@
 package com.robo_board.robot_board.bracket;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -38,6 +39,7 @@ public class Bracket {
      * Generates the match graph for a 16-player double-elimination tournament.
      * Match IDs 1-15 are the winners bracket, 16-29 are the losers bracket,
      * 30 is the grand final, and 31 is the conditional bracket-reset final.
+     * 32 - 36 are the runoff matches for determining undecided top 10 places.
      */
     public static List<BracketMatch> createBracket() {
         return List.of(
@@ -80,7 +82,14 @@ public class Bracket {
 
                 // Global rounds 7 and 8: grand final and conditional reset
                 match(30, BracketSide.FINALS, 7, winner(15), winner(29), false),
-                match(31, BracketSide.FINALS, 8, winner(30), loser(30), true));
+                match(31, BracketSide.FINALS, 8, winner(30), loser(30), true),
+
+                //Runoffs bracket 
+                match(32, BracketSide.RUNOFFS, 3, loser(20), loser(23), false),
+                match(33, BracketSide.RUNOFFS, 3, loser(21), loser(22), false),
+                match(34, BracketSide.RUNOFFS, 4, winner(32), winner(33), false),
+                match(35, BracketSide.RUNOFFS, 4, loser(24), loser(25), false),
+                match(36, BracketSide.RUNOFFS, 5, loser(26), loser(27), false));
     }
 
     private static BracketMatch match(int id, BracketSide side, int round,
@@ -200,11 +209,36 @@ public class Bracket {
         }
     }
 
-
-
-
     public List<BracketMatch> getMatches() {
         return matches;
+    }
+
+
+    //Simple and easy way to get placements
+    //Uses magic numbers, so it will only work in 16 player bracket sizes
+    //ONLY EVER CALL THIS AFTER THE BRACKET IS FINISHED, OR IT WONT RETURN ANYTHING 
+    public List<Placement> getPlacements() {
+        int currentplace = 1;
+        List<Placement> placements = new ArrayList<>();
+        if (getChampion() == null) {
+            return placements; 
+        }
+        
+        placements.add(new Placement(currentplace++, getChampion()));
+        if (findMatchByID(30).getLoser().equals(getChampion())) {
+            placements.add(new Placement(currentplace++, findMatchByID(31).getLoser()));
+        } else {
+            placements.add(new Placement(currentplace++, findMatchByID(30).getLoser()));
+        }
+        placements.add(new Placement(currentplace++, findMatchByID(29).getLoser()));
+        placements.add(new Placement(currentplace++, findMatchByID(28).getLoser()));
+        placements.add(new Placement(currentplace++, findMatchByID(36).getWinner()));
+        placements.add(new Placement(currentplace++, findMatchByID(36).getLoser()));
+        placements.add(new Placement(currentplace++, findMatchByID(35).getWinner()));
+        placements.add(new Placement(currentplace++, findMatchByID(35).getLoser()));
+        placements.add(new Placement(currentplace++, findMatchByID(34).getWinner()));
+        placements.add(new Placement(currentplace++, findMatchByID(34).getLoser()));
+        return placements;
     }
 
     public BracketMatch findMatchByID(int matchId) {
@@ -281,6 +315,7 @@ public class Bracket {
                     }
             }
         }
+        
         
 
     }
