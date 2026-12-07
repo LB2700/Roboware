@@ -221,7 +221,7 @@ public class Bracket {
         int currentplace = 1;
         List<Placement> placements = new ArrayList<>();
         if (getChampion() == null) {
-            return placements; 
+            return List.of();  //Gives nothing if no champion is found, meaning the bracket is not finished yet
         }
         
         placements.add(new Placement(currentplace++, getChampion()));
@@ -377,11 +377,18 @@ public class Bracket {
             matchArray.add(matchJson);
         }
 
+        JsonArrayBuilder placementArray = Json.createArrayBuilder();
+        for (Placement placement : getPlacements()) {
+            placementArray.add(placementToJsonObject(placement));
+        }
+
         JsonObjectBuilder bracketJson = Json.createObjectBuilder()
                 .add("seeds", seedArray)
                 .add("matches", matchArray)
+                .add("placements", placementArray)
                 .add("finished", isFinished());
         addNullableString(bracketJson, "champion", getChampion());
+        
         return bracketJson.build();
     }
 
@@ -409,6 +416,13 @@ public class Bracket {
                     .build();
         }
         throw new IllegalArgumentException("Unsupported slot source: " + source);
+    }
+
+    private static JsonObject placementToJsonObject(Placement placement) {
+        return Json.createObjectBuilder()
+                .add("place", placement.getPostion())
+                .add("robotName", placement.getRobotName())
+                .build();
     }
 
     private static void addNullableString(JsonObjectBuilder builder, String key, String value) {
