@@ -124,8 +124,7 @@ function updatePlayer(entry) {
 
 
 function logReceivedEvent(event) {
-	console.log(event);
-    console.log("Hello from ranking");
+
 	for (let i = 0; i < event.detail.entries.length; i++) {
 		let entry = event.detail.entries[i];
 		updatePlayer(entry);
@@ -140,3 +139,4 @@ window.addEventListener("competition-update", logReceivedEvent);
 // Render once, then re-render every 2 seconds
 renderPlayers();
 setInterval(renderPlayers, refreshRate);
+
