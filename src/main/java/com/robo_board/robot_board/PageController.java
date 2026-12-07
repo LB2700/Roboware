@@ -47,7 +47,7 @@ public class PageController {
 
         CompletableFuture.delayedExecutor(INITIAL_UPDATE_DELAY_MILLIS, TimeUnit.MILLISECONDS)
                 .execute(() -> eventService.publishEvent(new CompetitionEvent(
-                        "update-competition", competitionState)));
+                        "initial-state", competitionState)));
         return emitter;
     }
 }

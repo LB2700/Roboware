@@ -1,4 +1,11 @@
+import { source } from "./recieve-events.mjs";
+import {players, sort} from "./ranking.mjs";
+
+let podiumTimer;
+
 function showPodium(roundName) {
+
+    //console.log(players);
 
     const topThree = sort(players).slice(0, 3);
 
@@ -32,8 +39,9 @@ function showLeaderboard() {
     document.querySelector(".subtitle").hidden = false;
 }
 
-window.addEventListener("competition-update", data => {
-    
+
+source.addEventListener("league-battle-completed", event => {
+
     showPodium("Battle Complete");
 
     clearTimeout(podiumTimer);
