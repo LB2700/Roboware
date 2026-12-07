@@ -40,5 +40,5 @@ window.addEventListener("competition-update", data => {
 
     podiumTimer = setTimeout(() => {
         showLeaderboard();
-    }, 5000);
+    }, 10000);
 })
