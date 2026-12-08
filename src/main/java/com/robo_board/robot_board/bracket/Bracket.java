@@ -225,19 +225,24 @@ public class Bracket {
         // }
         
         placements.add(new Placement(currentplace++, getChampion()));
-        if (findMatchByID(30).getLoser().equals(getChampion())) {
-            placements.add(new Placement(currentplace++, findMatchByID(31).getLoser()));
-        } else {
-            placements.add(new Placement(currentplace++, findMatchByID(30).getLoser()));
-        }
-        placements.add(new Placement(currentplace++, findMatchByID(29).getLoser()));
-        placements.add(new Placement(currentplace++, findMatchByID(28).getLoser()));
-        placements.add(new Placement(currentplace++, findMatchByID(36).getWinner()));
-        placements.add(new Placement(currentplace++, findMatchByID(36).getLoser()));
-        placements.add(new Placement(currentplace++, findMatchByID(35).getWinner()));
-        placements.add(new Placement(currentplace++, findMatchByID(35).getLoser()));
-        placements.add(new Placement(currentplace++, findMatchByID(34).getWinner()));
-        placements.add(new Placement(currentplace++, findMatchByID(34).getLoser()));
+        try {
+            if (findMatchByID(30).getLoser().equals(getChampion())) {
+                placements.add(Placement.SafeGenerate(this, currentplace++, false, 31));
+            } else {
+                placements.add(Placement.SafeGenerate(this, currentplace++, false, 30));
+            }
+        } catch (NullPointerException e) {
+            // findMatchByID(30) is null
+            placements.add(Placement.NullNameGenerate(currentplace++));
+        } 
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 29));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 28));
+        placements.add(Placement.SafeGenerate(this, currentplace++, true,  36));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 36));
+        placements.add(Placement.SafeGenerate(this, currentplace++, true,  35));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 35));
+        placements.add(Placement.SafeGenerate(this, currentplace++, true,  34));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 34));
         return placements;
     }
 
@@ -377,9 +382,15 @@ public class Bracket {
             matchArray.add(matchJson);
         }
 
+        JsonArrayBuilder placements = Json.createArrayBuilder();
+        for (Placement placement : getPlacements()) {
+            placements.add(placement.toJsonObject());
+        }
+
         JsonObjectBuilder bracketJson = Json.createObjectBuilder()
                 .add("seeds", seedArray)
                 .add("matches", matchArray)
+                .add("placements", placements)
                 .add("finished", isFinished());
         addNullableString(bracketJson, "champion", getChampion());
         return bracketJson.build();

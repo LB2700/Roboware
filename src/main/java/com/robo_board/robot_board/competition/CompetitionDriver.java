@@ -162,6 +162,7 @@ public class CompetitionDriver {
 
 
             }
+            onTournamentBattleCompleted.accept(toJsonObject());
 
             return tournament;
         } finally {
