@@ -31,6 +31,14 @@ public class CompetitionService {
                 Path.of("robocode").toAbsolutePath().normalize());
         currentState.set(competition.getCurrentState());
 
+        competition.setOnSendUpdate((JsonObject competitionData) -> {
+            currentState.set(competitionData);
+            //System.out.printf("from cop service: %s %n", competitionData);
+            eventPublisher.publishEvent(
+                new CompetitionEvent("competition-update", competitionData)
+            );
+        });
+
         competition.setOnLeagueBattleCompleted((JsonObject competitionData) -> {
             currentState.set(competitionData);
             //System.out.printf("from cop service: %s %n", competitionData);
