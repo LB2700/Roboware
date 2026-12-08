@@ -7,13 +7,12 @@ const EventTypes = Object.freeze({
     INIT: "initial-state" // when client connects
 })
 
-const logFunc = event => {
-    console.log(JSON.parse(event.data));
+const logFunc = (event, type) => {
+    console.log(`Event Type: ${type}`,JSON.parse(event.data));
 }
 
-Object.values(EventTypes).forEach(value => {
-    console.log(value);
-    source.addEventListener(value, logFunc);
+Object.values(EventTypes).forEach(type => {
+    source.addEventListener(type, event => {logFunc(event, type)});
 })
 
 source.onerror = () => {
