@@ -1,3 +1,4 @@
+import { source } from "./recieve-events.mjs";
 
 const winnerRounds = [document.querySelector("#wround1"), document.querySelector("#wround2"), document.querySelector("#wround3"), document.querySelector("#wround4")];
 const loserRounds = [document.querySelector("#lround1"), document.querySelector("#lround2"), document.querySelector("#lround3"), document.querySelector("#lround4"), document.querySelector("#lround5"), document.querySelector("#lround6")];
@@ -38,16 +39,15 @@ function createMatch(inMatch) {
 }
 
 function logReceivedEvent(event) {
-<<<<<<< HEAD
-	console.log(event);
-    console.log("Hello from bracket");
-=======
->>>>>>> refs/remotes/origin/feat/bracket-frontend
-    if (event.detail.bracket == null) {
+
+    //console.log(event);
+    let data = JSON.parse(event.data);
+
+    if (data.bracket == null) {
         return;
     }
-    console.log(event.detail.bracket);
-    const matches = event.detail.bracket.matches;
+    console.log(data.bracket);
+    const matches = data.bracket.matches;
 
     for (let s = 0; s < winnerRounds.length; s++) {
         winnerRounds[s].replaceChildren();
@@ -69,4 +69,5 @@ function logReceivedEvent(event) {
     }
 }
 
-window.addEventListener("competition-update", logReceivedEvent);
+source.addEventListener("league-battle-completed", logReceivedEvent);
+source.addEventListener("initial-state", logReceivedEvent);

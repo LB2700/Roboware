@@ -35,7 +35,7 @@ public class CompetitionService {
             currentState.set(competitionData);
             //System.out.printf("from cop service: %s %n", competitionData);
             eventPublisher.publishEvent(
-                new CompetitionEvent("update-competition", competitionData)
+                new CompetitionEvent("league-battle-completed", competitionData)
             );
         });
 

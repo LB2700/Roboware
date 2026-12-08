@@ -1,3 +1,4 @@
+import { source } from "./recieve-events.mjs";
 
 class Player {
 
@@ -124,19 +125,26 @@ function updatePlayer(entry) {
 
 
 function logReceivedEvent(event) {
+	let data = JSON.parse(event.data);
 
-	for (let i = 0; i < event.detail.entries.length; i++) {
-		let entry = event.detail.entries[i];
+	console.log(event);
+	console.log(data);
+
+	for (let i = 0; i < data.entries.length; i++) {
+		let entry = data.entries[i];
 		updatePlayer(entry);
 	}
-	if (event.detail.bracket) {
-    	window.location.href = "bracket.html";
-    }
+	// if (data.bracket) {
+    // 	window.location.href = "bracket.html";
+    // }
 }
 
-window.addEventListener("competition-update", logReceivedEvent);
+source.addEventListener("league-battle-completed", logReceivedEvent);
+source.addEventListener("initial-state", logReceivedEvent);
 
 // Render once, then re-render every 2 seconds
 renderPlayers();
 setInterval(renderPlayers, refreshRate);
+
+export { players, sort}
 
