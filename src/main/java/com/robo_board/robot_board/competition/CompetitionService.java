@@ -31,11 +31,19 @@ public class CompetitionService {
                 Path.of("robocode").toAbsolutePath().normalize());
         currentState.set(competition.getCurrentState());
 
-        competition.setOnBattleCompleted((JsonObject competitionData) -> {
+        competition.setOnLeagueBattleCompleted((JsonObject competitionData) -> {
             currentState.set(competitionData);
             //System.out.printf("from cop service: %s %n", competitionData);
             eventPublisher.publishEvent(
-                new CompetitionEvent("update-competition", competitionData)
+                new CompetitionEvent("league-update", competitionData)
+            );
+        });
+
+        competition.setOnTournamentBattleCompleted((JsonObject competitionData) -> {
+            currentState.set(competitionData);
+            //System.out.printf("from cop service: %s %n", competitionData);
+            eventPublisher.publishEvent(
+                new CompetitionEvent("tournament-update", competitionData)
             );
         });
 

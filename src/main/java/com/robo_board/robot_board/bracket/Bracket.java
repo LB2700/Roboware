@@ -220,9 +220,9 @@ public class Bracket {
     public List<Placement> getPlacements() {
         int currentplace = 1;
         List<Placement> placements = new ArrayList<>();
-        if (getChampion() == null) {
-            return placements; 
-        }
+        // if (getChampion() == null) {
+        //     return placements; 
+        // }
         
         placements.add(new Placement(currentplace++, getChampion()));
         if (findMatchByID(30).getLoser().equals(getChampion())) {

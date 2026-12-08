@@ -31,7 +31,7 @@ public class CompetitionDriver {
 
     private static final String TARGET_TPS_PROPERTY = "robocode.options.battle.desiredTPS";
 
-    private final int BROADCAST_COUNT = 4; // number of parallel league runner JVMs
+    private final int BROADCAST_COUNT = 1; // number of parallel league runner JVMs
     private final boolean PRINT_LEAGUE_SCHEDULE = true; 
     private final boolean PRINT_LEAGUE_RESULTS = true; 
     private final int LEAGUE_GAMES_PER_ENTRY = 1; // how many games should each entry play in the league. The higher this is the more chance of a player to play an opponent more than once 
@@ -46,7 +46,15 @@ public class CompetitionDriver {
     private volatile Bracket tournament;
 
     private Consumer<JsonObject> onBattleCompleted = (JsonObject competitionData) -> {
-        System.out.printf("from initial callback: %s %n", competitionData);
+        System.out.printf("onBattleCompleted: %s %n", competitionData);
+    };
+
+    private Consumer<JsonObject> onLeagueBattleCompleted = (JsonObject competitionData) -> {
+        System.out.printf("onLeagueBattleCompleted: %s %n", competitionData);
+    };
+
+    private Consumer<JsonObject> onTournamentBattleCompleted = (JsonObject competitionData) -> {
+        System.out.printf("onTournamentBattleCompleted: %s %n", competitionData);
     };
 
     public CompetitionDriver(Path robocodeHome) {
@@ -91,7 +99,8 @@ public class CompetitionDriver {
             runners.add(new RobocodeEngineRunner(runnerId++, robocodeHome.toFile(), batch));
         }
 
-        onBattleCompleted.accept(toJsonObject());
+        onLeagueBattleCompleted.accept(toJsonObject());
+        //onBattleCompleted.accept(toJsonObject());
 
         RobocodeEngineRunner.runAll(runners, battleResults -> {
             leaguePhase.recordBattleResults(battleResults);
@@ -137,7 +146,7 @@ public class CompetitionDriver {
 
                 tournament.startMatch(match.getMatchId());
 
-                onBattleCompleted.accept(toJsonObject());
+                onTournamentBattleCompleted.accept(toJsonObject());
 
                 ScheduledBattle battle = new ScheduledBattle(
                         Arrays.asList(match.getRobots()), battleSettings, BRACKET_TARGET_TPS);
@@ -257,9 +266,14 @@ public class CompetitionDriver {
 
     }
 
-    public void setOnBattleCompleted(Consumer<JsonObject> onBattleCompleted) {
+    public void setOnTournamentBattleCompleted(Consumer<JsonObject> onBattleCompleted) {
         //System.out.println("This function does get clled");
-        this.onBattleCompleted = onBattleCompleted;
+        this.setOnTournamentBattleCompleted = onBattleCompleted;
+    }
+
+    public void setOnLeagueBattleCompleted(Consumer<JsonObject> onBattleCompleted) {
+        //System.out.println("This function does get clled");
+        this.setOnTournamentBattleCompleted = onBattleCompleted;
     }
 
     public JsonObject getCurrentState() {
