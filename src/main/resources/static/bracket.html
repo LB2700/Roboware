@@ -2,68 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tournament Bracket</title>
-    <link rel="stylesheet" href="styles/bracket.css">
+    <link rel="stylesheet" href="styles/table.css">
+    <link rel="stylesheet" href="styles/bracket.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="bracket-body">
     <main class="bracket-page">
-        <h1>Tournament Bracket</h1>
-        <div class="tournament-bracket" aria-label="Tournament bracket">
-
-            <section class="round">
-                <div class="matches" id="wround1">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="wround2">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="wround3">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="wround4">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="lround6">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="lround5">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="lround4">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="lround3">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="lround2">
-                </div>
-            </section>
-
-            <section class="round">
-                <div class="matches" id="lround1">
-                </div>
-            </section>
-
+        <h1 class="page-title">ROBOCODE</h1>
+        <h2 class="subtitle" id="bracket-title">TOURNAMENT BRACKET</h2>
+        <div class="bracket-legends">
+            <div class="bracket-legend" role="group" aria-label="Status legend">
+                <span class="legend-label">Status</span>
+                <span class="match-status" data-status="IN_PROGRESS">Live</span>
+                <span class="match-status" data-status="COMPLETED">Completed</span>
+                <span class="match-status" data-status="READY">Ready</span>
+                <span class="match-status" data-status="NOT_STARTED">Upcoming</span>
+                <span class="match-status" data-status="ELIMINATED">Eliminated</span>
+            </div>
+            <div class="bracket-legend" role="group" aria-label="Progression legend">
+                <span class="legend-label">Progression</span>
+                <span class="legend-link" data-progression="winner">Winner</span>
+                <span class="legend-link" data-progression="loser">Loser</span>
+                <span class="legend-link" data-progression="pending">Pending</span>
+            </div>
+        </div>
+        <p id="bracket-message" role="status">Waiting for the tournament bracket…</p>
+        <div class="bracket-viewport" role="region" aria-labelledby="bracket-title" hidden>
+            <div class="bracket-stage">
+                <canvas class="bracket-links" aria-hidden="true"></canvas>
+                <div class="bracket-bands"></div>
+                <section class="bracket-finals" aria-label="Championship matches" hidden></section>
+            </div>
         </div>
     </main>
-    <script defer type="module" src="scripts/bracket.mjs"></script>
-    <script defer type="module" src="scripts/recieve-events.mjs"></script>
+    <script type="module" src="scripts/bracket.mjs?v=8"></script>
 </body>
 </html>
