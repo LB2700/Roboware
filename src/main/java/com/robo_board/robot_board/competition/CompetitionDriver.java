@@ -15,6 +15,7 @@ import robocode.control.events.BattleAdaptor;
 import robocode.control.events.BattleCompletedEvent;
 import robocode.control.events.BattleErrorEvent;
 
+
 import javax.json.Json;
 import javax.json.JsonObject;
 import javax.json.JsonObjectBuilder;
@@ -100,9 +101,12 @@ public class CompetitionDriver {
 
         onSendUpdate.accept(leaguePhase.toJsonObject());
 
-        RobocodeEngineRunner.runAll(runners, battleResults -> {
+        RobocodeEngineRunner.runAll(runners, (List<BattleResults> battleResults) -> {
             leaguePhase.recordBattleResults(battleResults);
-            onLeagueBattleCompleted.accept(toJsonObject());
+            onLeagueBattleCompleted.accept(
+                    Json.createObjectBuilder(toJsonObject())
+                            .add("battleResults", League.GameResultsToJson(battleResults))
+                            .build());
         });
 
         if (PRINT_LEAGUE_RESULTS) {
@@ -282,6 +286,7 @@ public class CompetitionDriver {
         //System.out.println("This function does get clled");
         this.onLeagueBattleCompleted = onBattleCompleted;
     }
+
 
     public JsonObject getCurrentState() {
         return leaguePhase.toJsonObject();
