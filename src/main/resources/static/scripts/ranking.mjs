@@ -1,4 +1,4 @@
-import { source } from "./recieve-events.mjs";
+import { source, EventTypes } from "./recieve-events.mjs";
 
 class Player {
 
@@ -139,8 +139,9 @@ function logReceivedEvent(event) {
     // }
 }
 
-source.addEventListener("league-battle-completed", logReceivedEvent);
-source.addEventListener("initial-state", logReceivedEvent);
+source.addEventListener(EventTypes.LEAGUE, logReceivedEvent);
+source.addEventListener(EventTypes.INIT, logReceivedEvent);
+source.addEventListener(EventTypes.COMPETITION, logReceivedEvent);
 
 // Render once, then re-render every 2 seconds
 renderPlayers();

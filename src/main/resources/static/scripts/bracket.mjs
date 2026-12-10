@@ -1,4 +1,4 @@
-import { source } from "./recieve-events.mjs";
+import { EventTypes, source } from "./recieve-events.mjs";
 
 const winnerRounds = [document.querySelector("#wround1"), document.querySelector("#wround2"), document.querySelector("#wround3"), document.querySelector("#wround4")];
 const loserRounds = [document.querySelector("#lround1"), document.querySelector("#lround2"), document.querySelector("#lround3"), document.querySelector("#lround4"), document.querySelector("#lround5"), document.querySelector("#lround6")];
@@ -69,5 +69,6 @@ function logReceivedEvent(event) {
     }
 }
 
-source.addEventListener("league-battle-completed", logReceivedEvent);
-source.addEventListener("initial-state", logReceivedEvent);
+source.addEventListener(EventTypes.TOURNAMENT, logReceivedEvent);
+source.addEventListener(EventTypes.COMPETITION, logReceivedEvent);
+source.addEventListener(EventTypes.INIT, logReceivedEvent);
