@@ -30,6 +30,7 @@ public class SseService {
     public void handleCompetitionUpdate(CompetitionEvent event) {
         for (SseEmitter emitter : emitters) {
             try {
+                //System.out.printf("Sending event of type: %s \n", event.getEventType());
                 emitter.send(
                     SseEmitter.event()
                         .name(event.getEventType())

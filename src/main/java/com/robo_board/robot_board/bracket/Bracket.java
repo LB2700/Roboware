@@ -1,5 +1,6 @@
 package com.robo_board.robot_board.bracket;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -38,6 +39,7 @@ public class Bracket {
      * Generates the match graph for a 16-player double-elimination tournament.
      * Match IDs 1-15 are the winners bracket, 16-29 are the losers bracket,
      * 30 is the grand final, and 31 is the conditional bracket-reset final.
+     * 32 - 36 are the runoff matches for determining undecided top 10 places.
      */
     public static List<BracketMatch> createBracket() {
         return List.of(
@@ -80,7 +82,14 @@ public class Bracket {
 
                 // Global rounds 7 and 8: grand final and conditional reset
                 match(30, BracketSide.FINALS, 7, winner(15), winner(29), false),
-                match(31, BracketSide.FINALS, 8, winner(30), loser(30), true));
+                match(31, BracketSide.FINALS, 8, winner(30), loser(30), true),
+
+                //Runoffs bracket 
+                match(32, BracketSide.RUNOFFS, 3, loser(20), loser(23), false),
+                match(33, BracketSide.RUNOFFS, 3, loser(21), loser(22), false),
+                match(34, BracketSide.RUNOFFS, 4, winner(32), winner(33), false),
+                match(35, BracketSide.RUNOFFS, 4, loser(24), loser(25), false),
+                match(36, BracketSide.RUNOFFS, 5, loser(26), loser(27), false));
     }
 
     private static BracketMatch match(int id, BracketSide side, int round,
@@ -200,11 +209,41 @@ public class Bracket {
         }
     }
 
-
-
-
     public List<BracketMatch> getMatches() {
         return matches;
+    }
+
+
+    //Simple and easy way to get placements
+    //Uses magic numbers, so it will only work in 16 player bracket sizes
+    //ONLY EVER CALL THIS AFTER THE BRACKET IS FINISHED, OR IT WONT RETURN ANYTHING 
+    public List<Placement> getPlacements() {
+        int currentplace = 1;
+        List<Placement> placements = new ArrayList<>();
+        // if (getChampion() == null) {
+        //     return placements; 
+        // }
+        
+        placements.add(new Placement(currentplace++, getChampion()));
+        try {
+            if (findMatchByID(30).getLoser().equals(getChampion())) {
+                placements.add(Placement.SafeGenerate(this, currentplace++, false, 31));
+            } else {
+                placements.add(Placement.SafeGenerate(this, currentplace++, false, 30));
+            }
+        } catch (NullPointerException e) {
+            // findMatchByID(30) is null
+            placements.add(Placement.NullNameGenerate(currentplace++));
+        } 
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 29));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 28));
+        placements.add(Placement.SafeGenerate(this, currentplace++, true,  36));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 36));
+        placements.add(Placement.SafeGenerate(this, currentplace++, true,  35));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 35));
+        placements.add(Placement.SafeGenerate(this, currentplace++, true,  34));
+        placements.add(Placement.SafeGenerate(this, currentplace++, false, 34));
+        return placements;
     }
 
     public BracketMatch findMatchByID(int matchId) {
@@ -282,6 +321,7 @@ public class Bracket {
             }
         }
         
+        
 
     }
 
@@ -342,11 +382,18 @@ public class Bracket {
             matchArray.add(matchJson);
         }
 
+        JsonArrayBuilder placementArray = Json.createArrayBuilder();
+        for (Placement placement : getPlacements()) {
+            placementArray.add(placement.toJsonObject());
+        }
+
         JsonObjectBuilder bracketJson = Json.createObjectBuilder()
                 .add("seeds", seedArray)
                 .add("matches", matchArray)
+                .add("placements", placementArray)
                 .add("finished", isFinished());
         addNullableString(bracketJson, "champion", getChampion());
+        
         return bracketJson.build();
     }
 
@@ -374,6 +421,13 @@ public class Bracket {
                     .build();
         }
         throw new IllegalArgumentException("Unsupported slot source: " + source);
+    }
+
+    private static JsonObject placementToJsonObject(Placement placement) {
+        return Json.createObjectBuilder()
+                .add("place", placement.getPostion())
+                .add("robotName", placement.getRobotName() == null ? "null" : placement.getRobotName())
+                .build();
     }
 
     private static void addNullableString(JsonObjectBuilder builder, String key, String value) {

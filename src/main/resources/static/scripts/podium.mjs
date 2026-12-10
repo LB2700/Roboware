@@ -1,4 +1,4 @@
-import { source } from "./recieve-events.mjs";
+import { EventTypes, source } from "./recieve-events.mjs";
 import {players, sort} from "./ranking.mjs";
 
 let podiumTimer;
@@ -10,7 +10,7 @@ function showPodium(roundName) {
     const topThree = sort(players).slice(0, 3);
 
     document.getElementById("round-name")
-        .textContent = roundName;
+        .textContent = "Battle Complete";
 
     const positions = ["first", "second", "third"];
 
@@ -28,9 +28,15 @@ function showPodium(roundName) {
     });
 
     document.getElementById("round-results").hidden = false;
+
+    clearTimeout(podiumTimer);
+
+    podiumTimer = setTimeout(() => {
+        hidePodium();
+    }, 10000);
 }
 
-function showLeaderboard() {
+function hidePodium() {
 
     document.getElementById("round-results").hidden = true;
 
@@ -39,14 +45,4 @@ function showLeaderboard() {
     document.querySelector(".subtitle").hidden = false;
 }
 
-
-source.addEventListener("league-battle-completed", event => {
-
-    showPodium("Battle Complete");
-
-    clearTimeout(podiumTimer);
-
-    podiumTimer = setTimeout(() => {
-        showLeaderboard();
-    }, 10000);
-})
+source.addEventListener(EventTypes.LEAGUE, showPodium);

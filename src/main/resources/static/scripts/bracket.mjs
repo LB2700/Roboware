@@ -1,4 +1,4 @@
-import { source } from "./recieve-events.mjs";
+import { EventTypes, source } from "./recieve-events.mjs";
 
 const viewport = document.querySelector(".bracket-viewport");
 const stage = document.querySelector(".bracket-stage");
@@ -281,5 +281,7 @@ function renderBracket(event) {
 
 window.addEventListener("resize", scheduleLayout);
 document.fonts.ready.then(scheduleLayout);
-source.addEventListener("initial-state", renderBracket);
-source.addEventListener("league-battle-completed", renderBracket);
+source.addEventListener(EventTypes.INIT, renderBracket);
+source.addEventListener(EventTypes.TOURNAMENT, renderBracket);
+source.addEventListener(EventTypes.COMPETITION, renderBracket);
+
