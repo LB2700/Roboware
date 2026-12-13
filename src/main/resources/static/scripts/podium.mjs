@@ -7,12 +7,13 @@ function showPodium(event) {
 
     const data = JSON.parse(event.data);
 
+    console.log(data);
 
     const topThree = data.battleResults
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
 
-    console.log(data,topThree);
+    console.log(topThree);
     
 
     document.getElementById("round-name")
