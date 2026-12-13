@@ -116,6 +116,28 @@ class LeagueJsonTests {
     }
 
     @Test
+    void gameResultsExportEveryBattleResultField() {
+        BattleResults result = new BattleResults(
+                "sample.Fire", 2, 100, 20, 30, 40, 5, 4, 1, 2, 3, 4);
+        BattleResults unnamedResult = new BattleResults(
+                null, 1, 10, 1, 2, 3, 4, 5, 6, 1, 0, 0);
+
+        var json = League.GameResultsToJson(List.of(result, unnamedResult));
+
+        assertEquals(2, json.size());
+        assertEquals(Json.createObjectBuilder()
+                .add("teamLeaderName", "sample.Fire").add("rank", 2)
+                .add("score", 100).add("survival", 20).add("lastSurvivorBonus", 30)
+                .add("bulletDamage", 40).add("bulletDamageBonus", 5)
+                .add("ramDamage", 4).add("ramDamageBonus", 1)
+                .add("firsts", 2).add("seconds", 3).add("thirds", 4).build(),
+                json.getJsonObject(0));
+        assertTrue(json.getJsonObject(1).isNull("teamLeaderName"));
+        assertEquals(10, json.getJsonObject(1).getInt("score"));
+        assertTrue(League.GameResultsToJson(List.of()).isEmpty());
+    }
+
+    @Test
     void getTopNReturnsHighestScoringEntriesInStableOrder() {
         Entry first = new Entry("sample.First", 0, "Author 1");
         Entry second = new Entry("sample.Second", 1, "Author 2");

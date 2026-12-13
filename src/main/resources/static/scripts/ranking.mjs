@@ -127,8 +127,8 @@ function updatePlayer(entry) {
 function logReceivedEvent(event) {
 	let data = JSON.parse(event.data);
 
-	console.log(event);
-	console.log(data);
+	// console.log(event);
+	// console.log(data);
 
 	for (let i = 0; i < data.entries.length; i++) {
 		let entry = data.entries[i];

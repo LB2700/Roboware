@@ -3,11 +3,18 @@ import {players, sort} from "./ranking.mjs";
 
 let podiumTimer;
 
-function showPodium(roundName) {
+function showPodium(event) {
 
-    //console.log(players);
+    const data = JSON.parse(event.data);
 
-    const topThree = sort(players).slice(0, 3);
+    console.log(data);
+
+    const topThree = data.battleResults
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+    console.log(topThree);
+    
 
     document.getElementById("round-name")
         .textContent = "Battle Complete";
@@ -19,11 +26,11 @@ function showPodium(roundName) {
         const player = topThree[index];
 
         document.getElementById(position + "-name")
-            .textContent = player ? player.bot : "---";
+            .textContent = player ? player.teamLeaderName.split(".").at(-1).replace(/\*$/, "") : "---";
 
         document.getElementById(position + "-score")
             .textContent = player
-                ? player.stats.score + " pts"
+                ? player.score + " pts"
                 : "";
     });
 

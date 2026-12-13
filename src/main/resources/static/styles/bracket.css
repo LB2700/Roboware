@@ -1,76 +1,280 @@
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #f4f6f8;
-    color: #1f2933;
-    font-family: Arial, sans-serif;
+.bracket-body {
+    padding: 0;
+    background-blend-mode: soft-light;
 }
 
 .bracket-page {
-    padding: 32px;
+    padding: 12px clamp(8px, 1.4vw, 22px) 20px;
+    color: #fff9e9;
 }
 
-h1 {
-    margin: 0 0 28px;
+.bracket-page .page-title {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 3vw, 32px);
+}
+
+.bracket-page .subtitle {
+    margin: 0 0 12px;
+    font-size: clamp(9px, 1.5vw, 14px);
+    line-height: 1.5;
+}
+
+#bracket-message {
     text-align: center;
 }
 
-.tournament-bracket {
+.bracket-legends,
+.bracket-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.bracket-legends {
+    gap: 8px 24px;
+    margin-bottom: 12px;
+}
+
+.legend-label {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.legend-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.legend-link::before {
+    content: "";
+    width: 18px;
+    border-top: 2px solid var(--progression-color);
+}
+
+.legend-link[data-progression="loser"]::before {
+    border-top-style: dashed;
+}
+
+[data-progression="winner"] { --progression-color: #62e6a1; }
+[data-progression="loser"] { --progression-color: #ffad72; }
+[data-progression="pending"] { --progression-color: #b9b2d0; }
+
+.bracket-viewport {
+    width: max-content;
+    min-width: 100%;
+    overflow-anchor: none;
+}
+
+.bracket-stage {
+    --card-width: clamp(180px, 13vw, 196px);
+    --column-gap: clamp(24px, 2vw, 36px);
+    position: relative;
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: var(--column-gap);
+    width: max-content;
+    margin-inline: auto;
+    padding: 6px 12px 12px;
+}
+
+.bracket-links {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bracket-bands {
+    display: grid;
+    gap: 16px;
+}
+
+.bracket-band {
+    border: 1px solid #b9a2ed40;
+    border-radius: 10px;
+    padding: 10px 12px 12px;
+    background: #1c1b4033;
+}
+
+.bracket-band.is-losers {
+    background: #b9a2ed14;
+}
+
+.band-title,
+.final-title {
+    margin: 0 0 8px;
+    color: #dfd1ff;
+    font: 12px/1.5 "Press Start 2P", monospace;
+}
+
+.bracket-rounds {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--column-gap);
+}
+
+.bracket-round {
+    width: var(--card-width);
+}
+
+.round-title {
+    margin: 0 0 12px;
+    color: #e4d9ff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.bracket-finals {
+    width: calc(var(--card-width) + 22px);
+}
+
+.final-title {
+    color: #f4ce69;
+}
+
+.bracket-final {
+    position: relative;
+}
+
+.bracket-final + .bracket-final {
+    margin-top: 16px;
+}
+
+.bracket-final.is-reset {
+    width: var(--card-width);
+}
+
+.bracket-match {
+    position: relative;
+    z-index: 2;
+    height: 108px;
+    display: grid;
+    grid-template-rows: auto repeat(2, minmax(0, 1fr));
+    border: 1px solid #7565a8;
+    border-radius: 7px;
+    background: #1c1b40;
+    box-shadow: 0 3px 8px #11102a66;
+    font-size: 15px;
+}
+
+.bracket-match.is-final {
+    height: 118px;
+    border-color: #f4ce69;
+    box-shadow: 0 0 12px #f4ce6955;
+    font-size: 15px;
+}
+
+.bracket-match.is-live {
+    border-color: #c4a0ff;
+    box-shadow: inset 0 0 0 1px #c4a0ff, 0 0 12px #c4a0ff66;
+    animation: bracket-glow 2s ease-in-out infinite alternate;
+}
+
+.match-header,
+.match-participant {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 48px;
+    justify-content: space-between;
+    gap: 6px;
 }
 
-.round {
-    min-width: 220px;
+.match-header {
+    padding: 4px 8px;
+    color: #b9a2ed;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
-.round h2 {
-    margin: 0 0 16px;
-    text-align: center;
-    font-size: 16px;
+.match-status {
+    --status-color: #b9b2d0;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 2px 7px;
+    background: #1c1b40;
+    background: color-mix(in srgb, var(--status-color) 15%, #1c1b40);
+    color: var(--status-color);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
 }
 
-.matches {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    gap: 24px;
+.match-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
-.match {
-    width: 220px;
+.match-status[data-status="IN_PROGRESS"] { --status-color: #c4a0ff; }
+.match-status[data-status="COMPLETED"] { --status-color: #62e6a1; }
+.match-status[data-status="READY"] { --status-color: #f4ce69; }
+.match-status[data-status="ELIMINATED"] { --status-color: #ff777f; }
+
+.robot-result {
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+.robot-name {
+    min-width: 0;
     overflow: hidden;
-    border: 1px solid #ccd3da;
-    border-radius: 6px;
-    background: #ffffff;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.player {
-    padding: 12px 14px;
+.match-robot {
+    display: grid;
+    align-content: center;
+    padding: 2px 8px;
+    border-top: 1px solid #b9a2ed33;
 }
 
-.player + .player {
-    text-align : center;
-    border-top: 1px solid #ccd3da;
+.source-reference {
+    color: var(--progression-color);
+    font-size: 11px;
+    line-height: 1.2;
 }
 
-.round:nth-child(2) .matches {
-    gap: 88px;
+.match-robot.is-winner {
+    color: #62e6a1;
+    font-weight: 700;
 }
 
-@media (max-width: 760px) {
-    .bracket-page {
-        overflow-x: auto;
-    }
+.match-robot.is-loser {
+    color: #c1adc9;
+}
 
-    .tournament-bracket {
-        justify-content: flex-start;
-        min-width: 700px;
+.match-robot.is-eliminated {
+    color: #ff777f;
+}
+
+.match-robot.is-champion {
+    color: #f4ce69;
+    animation: bracket-champion 900ms ease-out;
+}
+
+@keyframes bracket-glow {
+    from { box-shadow: inset 0 0 0 1px #c4a0ff, 0 0 6px #c4a0ff55; }
+    to { box-shadow: inset 0 0 0 1px #c4a0ff, 0 0 14px #c4a0ff88; }
+}
+
+@keyframes bracket-champion {
+    from { background: #f4ce6955; }
+    to { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bracket-match.is-live,
+    .match-robot.is-champion {
+        animation: none;
     }
 }

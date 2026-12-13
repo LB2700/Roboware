@@ -234,6 +234,33 @@ body {
     color: #d8b4fe;
     margin-bottom: 50px;
 }
+
+.competition-nav {
+    margin: 0;
+    text-align: left;
+}
+
+.bracket-body .competition-nav {
+    padding: 12px clamp(8px, 1.4vw, 22px) 0;
+}
+
+.competition-nav button {
+    padding: 8px 14px;
+    border: 1px solid #b9a2ed;
+    border-radius: 6px;
+    background: #1c1b40;
+    color: #fff9e9;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.competition-nav button:hover,
+.competition-nav button:focus-visible {
+    background: #373060;
+    outline: 2px solid #d8b4fe;
+    outline-offset: 2px;
+}
 .demo-table tbody tr:nth-child(1) td {
     background-color: #ffde89;
 }

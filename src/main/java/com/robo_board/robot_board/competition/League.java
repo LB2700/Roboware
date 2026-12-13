@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.Random;
 
 import javax.json.Json;
+import javax.json.JsonArray;
 import javax.json.JsonArrayBuilder;
 import javax.json.JsonObject;
 import javax.json.JsonObjectBuilder;
@@ -182,6 +183,31 @@ public class League {
         }
 
         return newLeague;
+    }
+
+    public static JsonArray GameResultsToJson(List<BattleResults> battleResults) {
+        JsonArrayBuilder resultsJson = Json.createArrayBuilder();
+        for (BattleResults results : battleResults) {
+            JsonObjectBuilder resultJson = Json.createObjectBuilder();
+            if (results.getTeamLeaderName() == null) {
+                resultJson.addNull("teamLeaderName");
+            } else {
+                resultJson.add("teamLeaderName", results.getTeamLeaderName());
+            }
+            resultsJson.add(resultJson
+                    .add("rank", results.getRank())
+                    .add("score", results.getScore())
+                    .add("survival", results.getSurvival())
+                    .add("lastSurvivorBonus", results.getLastSurvivorBonus())
+                    .add("bulletDamage", results.getBulletDamage())
+                    .add("bulletDamageBonus", results.getBulletDamageBonus())
+                    .add("ramDamage", results.getRamDamage())
+                    .add("ramDamageBonus", results.getRamDamageBonus())
+                    .add("firsts", results.getFirsts())
+                    .add("seconds", results.getSeconds())
+                    .add("thirds", results.getThirds()));
+        }
+        return resultsJson.build();
     }
 
     private static int getLowestGameCount(List<Entry> entries) {
