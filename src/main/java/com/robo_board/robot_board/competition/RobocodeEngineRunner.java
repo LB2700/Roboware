@@ -143,6 +143,8 @@ public final class RobocodeEngineRunner {
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         process = new ProcessBuilder(
                 Path.of(System.getProperty("java.home"), "bin", executable).toString(),
+                // Robocode accesses the JDK's JAR cache when scanning robot submissions.
+                "--add-opens=java.base/sun.net.www.protocol.jar=ALL-UNNAMED",
                 "-cp", childClasspath(), GameDriver.class.getName(),
                 Integer.toString(id), robocodeHome.toString(), scheduleFile.toString())
                 .redirectErrorStream(true).start();
